@@ -2,11 +2,10 @@ const projects = [
   { name: 'Spot GDS', type: 'Production / Editing', year: '2026', videoUrl: 'https://pub-1e8c1ed9130c49e3b7a11b665cfcde03.r2.dev/Spot_GDS_v02.mp4' },
   { name: 'Spot GDS', type: 'Production / Editing', year: '2026', youtubeId: '_ErIoGHhPsg' },
   { name: 'Spot Hidráulica Mattig', type: 'Production / Editing', year: '2026', videoUrl: 'https://pub-1e8c1ed9130c49e3b7a11b665cfcde03.r2.dev/Spot_HM_vf.mp4', moreInfoUrl: 'https://www.behance.net/gallery/252637141/Spot-Publicitario-Hidraulica-Mattig' },
+  { name: 'Spot Hidráulica Mattig', type: 'Production / Editing', year: '2026', youtubeId: 'eEqfy2dkI9U', moreInfoUrl: 'https://www.behance.net/gallery/252637141/Spot-Publicitario-Hidraulica-Mattig' },
   { name: 'Fiesta Nacional Del Tractor edición 2026', type: 'Production / Editing', year: '2026', videoUrl: 'https://pub-1e8c1ed9130c49e3b7a11b665cfcde03.r2.dev/FiestaNacDelTractor_2026.mp4' },
   { name: 'Moltec x Tándem', type: 'Filming / Editing B2B', year: '2026', videoUrl: '' },
   { name: 'Bounous x Tándem', type: 'Filming / Editing B2B', year: '2026', videoUrl: '' },
-  // YouTube: { youtube: true, videoUrl: 'https://www.youtube.com/watch?v=VIDEO_ID' }
-  // También se puede usar: { youtube: true, youtubeId: 'VIDEO_ID' }
 ];
 
 const projectsContainer = document.querySelector('#projects');
