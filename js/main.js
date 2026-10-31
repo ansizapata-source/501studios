@@ -1,16 +1,21 @@
 const projects = [
   { name: 'Spot GDS', type: 'Production / Editing', year: '2026', videoUrl: 'https://pub-1e8c1ed9130c49e3b7a11b665cfcde03.r2.dev/Spot_GDS_v02.mp4' },
+  { name: 'Spot GDS', type: 'Production / Editing', year: '2026', youtubeId: '_ErIoGHhPsg' },
   { name: 'Spot Hidráulica Mattig', type: 'Production / Editing', year: '2026', videoUrl: 'https://pub-1e8c1ed9130c49e3b7a11b665cfcde03.r2.dev/Spot_HM_vf.mp4', moreInfoUrl: 'https://www.behance.net/gallery/252637141/Spot-Publicitario-Hidraulica-Mattig' },
   { name: 'Fiesta Nacional Del Tractor edición 2026', type: 'Production / Editing', year: '2026', videoUrl: 'https://pub-1e8c1ed9130c49e3b7a11b665cfcde03.r2.dev/FiestaNacDelTractor_2026.mp4' },
   { name: 'Moltec x Tándem', type: 'Filming / Editing B2B', year: '2026', videoUrl: '' },
   { name: 'Bounous x Tándem', type: 'Filming / Editing B2B', year: '2026', videoUrl: '' },
+  // YouTube: { youtube: true, videoUrl: 'https://www.youtube.com/watch?v=VIDEO_ID' }
+  // También se puede usar: { youtube: true, youtubeId: 'VIDEO_ID' }
 ];
 
 const projectsContainer = document.querySelector('#projects');
 projectsContainer.innerHTML = projects.map((project, index) => {
-  const visual = project.videoUrl
-    ? `<video preload="metadata" playsinline${index === 0 ? ' controls' : ''}><source src="${project.videoUrl}" alt="${project.name}" type="video/mp4"></source></video>`
-    : `<span>PROJECT IMAGE</span>`;
+  const visual = project.youtubeId
+    ? `<iframe src="https://www.youtube.com/embed/${project.youtubeId}" title="${project.name}" loading="lazy" allow="accelerometer; autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>`
+    : project.videoUrl
+      ? `<video preload="metadata" playsinline${index === 0 ? ' controls' : ''}><source src="${project.videoUrl}" type="video/mp4"></video>`
+      : `<span>PROJECT IMAGE</span>`;
   const moreInfo = project.moreInfoUrl
     ? `<p>-</p><a class="project-more-info" href="${project.moreInfoUrl}" target="_blank" rel="noreferrer">VER MÁS <span aria-hidden="true">↗</span></a>`
     : '';
@@ -37,6 +42,11 @@ function showProject(index) {
       video.controls = false;
       if (slideIndex !== activeProject) video.pause();
     });
+    if (slideIndex !== activeProject) {
+      slide.querySelectorAll('iframe').forEach((iframe) => {
+        iframe.contentWindow?.postMessage('{"event":"command","func":"pauseVideo","args":""}', '*');
+      });
+    }
   });
   projectDots.querySelectorAll('.slider-dot').forEach((dot, dotIndex) => {
     const isActive = dotIndex === activeProject;
