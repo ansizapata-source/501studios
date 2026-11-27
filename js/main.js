@@ -22,17 +22,14 @@ projectsContainer.innerHTML = projects.map((project, index) => {
 const projectDots = document.querySelector('#project-dots');
 let activeProject = 0;
 let videoControlsTimer;
-let touchStart;
-let ignoreProjectClickUntil = 0;
+let scrollTimer;
 
 const sliderViewport = document.querySelector('.slider-viewport');
 projectDots.innerHTML = projects.map((project, index) => `<button class="slider-dot${index === 0 ? ' is-active' : ''}" type="button" aria-label="Ver ${project.name}" aria-current="${index === 0 ? 'true' : 'false'}"></button>`).join('');
 
-function showProject(index) {
+function setActiveProject(index) {
   activeProject = (index + projects.length) % projects.length;
   const activeSlide = projectsContainer.children[activeProject];
-  const offset = activeSlide.offsetLeft - (sliderViewport.clientWidth - activeSlide.offsetWidth) / 2;
-  sliderViewport.scrollTo({ left: Math.max(0, offset), behavior: 'smooth' });
   projectsContainer.querySelectorAll('.project').forEach((slide, slideIndex) => {
     slide.classList.toggle('is-active', slideIndex === activeProject);
     slide.querySelectorAll('video').forEach((video) => {
@@ -56,34 +53,49 @@ function showProject(index) {
   }, 560);
 }
 
-projectDots.querySelectorAll('.slider-dot').forEach((dot, index) => dot.addEventListener('click', () => showProject(index)));
+function goToProject(index, behavior = 'smooth') {
+  const nextProject = (index + projects.length) % projects.length;
+  const nextSlide = projectsContainer.children[nextProject];
+  const offset = nextSlide.offsetLeft - (sliderViewport.clientWidth - nextSlide.offsetWidth) / 2;
+  setActiveProject(nextProject);
+  sliderViewport.scrollTo({ left: Math.max(0, offset), behavior });
+}
+
+function getCenteredProjectIndex() {
+  const viewportCenter = sliderViewport.scrollLeft + sliderViewport.clientWidth / 2;
+  let closestIndex = 0;
+  let closestDistance = Infinity;
+
+  Array.from(projectsContainer.children).forEach((slide, index) => {
+    const slideCenter = slide.offsetLeft + slide.offsetWidth / 2;
+    const distance = Math.abs(viewportCenter - slideCenter);
+    if (distance < closestDistance) {
+      closestDistance = distance;
+      closestIndex = index;
+    }
+  });
+
+  return closestIndex;
+}
+
+projectDots.querySelectorAll('.slider-dot').forEach((dot, index) => dot.addEventListener('click', () => goToProject(index)));
 projectsContainer.querySelectorAll('.project').forEach((project, index) => project.addEventListener('click', () => {
-  if (Date.now() >= ignoreProjectClickUntil && index !== activeProject) showProject(index);
+  if (index !== activeProject) goToProject(index);
 }));
 
-sliderViewport.addEventListener('touchstart', (event) => {
-  const touch = event.changedTouches[0];
-  touchStart = { x: touch.clientX, y: touch.clientY };
+sliderViewport.addEventListener('scroll', () => {
+  window.clearTimeout(scrollTimer);
+  scrollTimer = window.setTimeout(() => {
+    const centeredProject = getCenteredProjectIndex();
+    if (centeredProject !== activeProject) setActiveProject(centeredProject);
+  }, 120);
 }, { passive: true });
 
-sliderViewport.addEventListener('touchend', (event) => {
-  if (!touchStart) return;
-  const touch = event.changedTouches[0];
-  const distanceX = touch.clientX - touchStart.x;
-  const distanceY = touch.clientY - touchStart.y;
-  touchStart = null;
-
-  if (Math.abs(distanceX) < 45 || Math.abs(distanceX) <= Math.abs(distanceY)) return;
-  ignoreProjectClickUntil = Date.now() + 700;
-  showProject(activeProject + (distanceX < 0 ? 1 : -1));
-}, { passive: true });
-
-sliderViewport.addEventListener('touchcancel', () => { touchStart = null; }, { passive: true });
 projectDots.addEventListener('keydown', (event) => {
-  if (event.key === 'ArrowRight') showProject(activeProject + 1);
-  if (event.key === 'ArrowLeft') showProject(activeProject - 1);
+  if (event.key === 'ArrowRight') goToProject(activeProject + 1);
+  if (event.key === 'ArrowLeft') goToProject(activeProject - 1);
 });
-window.addEventListener('resize', () => showProject(activeProject));
+window.addEventListener('resize', () => goToProject(activeProject, 'auto'));
 
 const menuToggle = document.querySelector('.menu-toggle');
 const menu = document.querySelector('.fullscreen-menu');
