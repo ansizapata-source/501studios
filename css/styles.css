@@ -592,7 +592,7 @@ h2 {
     aspect-ratio: 3 / 4;
 }
 .bts-3 {
-    background-image: url('../assets/images/bts_h_05.png');
+    background-image: url('../assets/images/bts_h_05.PNG');
     grid-row: 3 / 5;
     grid-column: 2 / 3;
     aspect-ratio: 11 / 12;
