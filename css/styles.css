@@ -544,9 +544,6 @@ h2 {
 }
 
 /* BTS */
-.bts {
-    border-top: 1px solid var(--line);
-}
 
 .bts-heading {
     margin-bottom: 82px;
@@ -867,23 +864,6 @@ h2 {
 
     .bts-heading {
         margin-bottom: 55px;
-    }
-
-    .bts-gallery {
-        display: flex;
-        flex-direction: column;
-    }
-
-    .bts-image,
-    .bts-1,
-    .bts-2,
-    .bts-3,
-    .bts-4,
-    .bts-5,
-    .bts-6 {
-        height: 65vw;
-        min-height: 0;
-        width: 100%;
     }
 
     .contact h2 {
